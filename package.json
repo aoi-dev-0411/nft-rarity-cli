@@ -1,0 +1,33 @@
+{
+  "name": "nft-rarity-cli",
+  "version": "1.0.0",
+  "description": "NFT collection rarity analyzer - calculate rarity scores, rank traits, and find undervalued NFTs using on-chain metadata",
+  "main": "src/index.js",
+  "bin": {
+    "nft-rarity": "src/cli.js"
+  },
+  "scripts": {
+    "start": "node src/cli.js",
+    "test": "node test/test.js"
+  },
+  "keywords": [
+    "nft",
+    "rarity",
+    "ethereum",
+    "opensea",
+    "metadata",
+    "erc721",
+    "blockchain",
+    "crypto",
+    "web3",
+    "traits",
+    "collection",
+    "analyzer"
+  ],
+  "author": "aoi-dev-0411",
+  "license": "MIT",
+  "funding": {
+    "type": "individual",
+    "url": "https://github.com/aoi-dev-0411/nft-rarity-cli?tab=readme-ov-file#support"
+  }
+}

@@ -1,0 +1,111 @@
+[
+  {
+    "token_id": 1,
+    "name": "Cosmic Ape #1",
+    "attributes": [
+      {"trait_type": "Background", "value": "Galaxy"},
+      {"trait_type": "Fur", "value": "Gold"},
+      {"trait_type": "Eyes", "value": "Laser"},
+      {"trait_type": "Hat", "value": "Crown"},
+      {"trait_type": "Mouth", "value": "Diamond Grill"}
+    ]
+  },
+  {
+    "token_id": 2,
+    "name": "Cosmic Ape #2",
+    "attributes": [
+      {"trait_type": "Background", "value": "Blue"},
+      {"trait_type": "Fur", "value": "Brown"},
+      {"trait_type": "Eyes", "value": "Normal"},
+      {"trait_type": "Hat", "value": "Cap"},
+      {"trait_type": "Mouth", "value": "Smile"}
+    ]
+  },
+  {
+    "token_id": 3,
+    "name": "Cosmic Ape #3",
+    "attributes": [
+      {"trait_type": "Background", "value": "Blue"},
+      {"trait_type": "Fur", "value": "Brown"},
+      {"trait_type": "Eyes", "value": "Normal"},
+      {"trait_type": "Hat", "value": "Cap"},
+      {"trait_type": "Mouth", "value": "Smile"}
+    ]
+  },
+  {
+    "token_id": 4,
+    "name": "Cosmic Ape #4",
+    "attributes": [
+      {"trait_type": "Background", "value": "Blue"},
+      {"trait_type": "Fur", "value": "White"},
+      {"trait_type": "Eyes", "value": "Closed"},
+      {"trait_type": "Hat", "value": "Cap"},
+      {"trait_type": "Mouth", "value": "Smile"}
+    ]
+  },
+  {
+    "token_id": 5,
+    "name": "Cosmic Ape #5",
+    "attributes": [
+      {"trait_type": "Background", "value": "Red"},
+      {"trait_type": "Fur", "value": "Brown"},
+      {"trait_type": "Eyes", "value": "Normal"},
+      {"trait_type": "Mouth", "value": "Frown"}
+    ]
+  },
+  {
+    "token_id": 6,
+    "name": "Cosmic Ape #6",
+    "attributes": [
+      {"trait_type": "Background", "value": "Blue"},
+      {"trait_type": "Fur", "value": "Brown"},
+      {"trait_type": "Eyes", "value": "Normal"},
+      {"trait_type": "Hat", "value": "Beanie"},
+      {"trait_type": "Mouth", "value": "Smile"}
+    ]
+  },
+  {
+    "token_id": 7,
+    "name": "Cosmic Ape #7",
+    "attributes": [
+      {"trait_type": "Background", "value": "Blue"},
+      {"trait_type": "Fur", "value": "Brown"},
+      {"trait_type": "Eyes", "value": "Sunglasses"},
+      {"trait_type": "Hat", "value": "Cap"},
+      {"trait_type": "Mouth", "value": "Smile"}
+    ]
+  },
+  {
+    "token_id": 8,
+    "name": "Cosmic Ape #8",
+    "attributes": [
+      {"trait_type": "Background", "value": "Green"},
+      {"trait_type": "Fur", "value": "Black"},
+      {"trait_type": "Eyes", "value": "Normal"},
+      {"trait_type": "Hat", "value": "Top Hat"},
+      {"trait_type": "Mouth", "value": "Cigar"}
+    ]
+  },
+  {
+    "token_id": 9,
+    "name": "Cosmic Ape #9",
+    "attributes": [
+      {"trait_type": "Background", "value": "Blue"},
+      {"trait_type": "Fur", "value": "Brown"},
+      {"trait_type": "Eyes", "value": "Normal"},
+      {"trait_type": "Hat", "value": "Cap"},
+      {"trait_type": "Mouth", "value": "Smile"}
+    ]
+  },
+  {
+    "token_id": 10,
+    "name": "Cosmic Ape #10",
+    "attributes": [
+      {"trait_type": "Background", "value": "Blue"},
+      {"trait_type": "Fur", "value": "Brown"},
+      {"trait_type": "Eyes", "value": "Normal"},
+      {"trait_type": "Hat", "value": "Cap"},
+      {"trait_type": "Mouth", "value": "Smile"}
+    ]
+  }
+]
