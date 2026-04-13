@@ -1,6 +1,6 @@
 {
   "name": "nft-rarity-cli",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "NFT collection rarity analyzer - calculate rarity scores, rank traits, and find undervalued NFTs using on-chain metadata",
   "main": "src/index.js",
   "bin": {

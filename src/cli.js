@@ -20,6 +20,8 @@ Options:
   --method <statistical|ic|jaccard>  Rarity calculation method (default: statistical)
   --json                             Output as JSON
   --gateway <url>                    IPFS gateway (default: https://ipfs.io)
+  --ipfs-timeout <ms>               IPFS request timeout in ms (default: 10000)
+  --ipfs-retries <n>                Number of retries per request (default: 3)
   --help                             Show this help
 
 Methods:
@@ -36,7 +38,7 @@ Examples:
 `;
 
 function parseArgs(args) {
-  const opts = { method: 'statistical', json: false, gateway: 'https://ipfs.io' };
+  const opts = { method: 'statistical', json: false, gateway: 'https://ipfs.io', ipfsTimeout: 10000, ipfsRetries: 3 };
   const positional = [];
 
   for (let i = 0; i < args.length; i++) {
@@ -46,6 +48,10 @@ function parseArgs(args) {
       opts.json = true;
     } else if (args[i] === '--gateway' && args[i + 1]) {
       opts.gateway = args[++i];
+    } else if (args[i] === '--ipfs-timeout' && args[i + 1]) {
+      opts.ipfsTimeout = parseInt(args[++i]);
+    } else if (args[i] === '--ipfs-retries' && args[i + 1]) {
+      opts.ipfsRetries = parseInt(args[++i]);
     } else if (args[i] === '--help' || args[i] === '-h') {
       console.log(HELP);
       process.exit(0);
@@ -205,7 +211,11 @@ async function main() {
         process.exit(1);
       }
       console.error(`Fetching ${rest[1]} items from IPFS (${rest[0]})...`);
-      const { items, errors } = await loadFromIPFS(rest[0], parseInt(rest[1]), args.gateway);
+      console.error(`  timeout: ${args.ipfsTimeout}ms, retries: ${args.ipfsRetries}, gateway: ${args.gateway}`);
+      const { items, errors } = await loadFromIPFS(rest[0], parseInt(rest[1]), args.gateway, {
+        timeout: args.ipfsTimeout,
+        retries: args.ipfsRetries
+      });
       if (errors.length) console.error(`Errors: ${errors.length} items failed`);
       console.log(JSON.stringify(items, null, 2));
       break;

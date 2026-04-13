@@ -8,12 +8,12 @@ const http = require('http');
 
 // --- HTTP helpers ---
 
-function fetchJSON(url) {
+function fetchJSON(url, { timeout = 10000 } = {}) {
   return new Promise((resolve, reject) => {
     const client = url.startsWith('https') ? https : http;
-    client.get(url, { headers: { 'User-Agent': 'nft-rarity-cli/1.0' } }, (res) => {
+    const req = client.get(url, { headers: { 'User-Agent': 'nft-rarity-cli/1.0' }, timeout }, (res) => {
       if (res.statusCode === 301 || res.statusCode === 302) {
-        return fetchJSON(res.headers.location).then(resolve).catch(reject);
+        return fetchJSON(res.headers.location, { timeout }).then(resolve).catch(reject);
       }
       if (res.statusCode !== 200) {
         return reject(new Error(`HTTP ${res.statusCode} for ${url}`));
@@ -24,8 +24,29 @@ function fetchJSON(url) {
         try { resolve(JSON.parse(data)); }
         catch (e) { reject(new Error(`Invalid JSON from ${url}`)); }
       });
-    }).on('error', reject);
+    });
+    req.on('error', reject);
+    req.on('timeout', () => {
+      req.destroy();
+      reject(new Error(`Timeout after ${timeout}ms for ${url}`));
+    });
   });
+}
+
+function fetchWithRetry(url, { timeout = 10000, retries = 3 } = {}) {
+  let attempt = 0;
+  async function tryFetch() {
+    try {
+      return await fetchJSON(url, { timeout });
+    } catch (err) {
+      attempt++;
+      if (attempt >= retries) throw err;
+      const delay = Math.pow(2, attempt - 1) * 1000; // 1s, 2s, 4s...
+      await new Promise(r => setTimeout(r, delay));
+      return tryFetch();
+    }
+  }
+  return tryFetch();
 }
 
 // --- Rarity calculation engine ---
@@ -183,20 +204,39 @@ function analyzeTraits(items) {
 
 // --- Data loading ---
 
-async function loadFromIPFS(cid, count, gateway = 'https://ipfs.io') {
+const FALLBACK_GATEWAYS = [
+  'https://ipfs.io',
+  'https://cloudflare-ipfs.com',
+  'https://dweb.link',
+  'https://gateway.pinata.cloud'
+];
+
+async function loadFromIPFS(cid, count, gateway = 'https://ipfs.io', { timeout = 10000, retries = 3 } = {}) {
   const items = [];
   const errors = [];
   const batchSize = 10;
+  const gateways = [gateway, ...FALLBACK_GATEWAYS.filter(g => g !== gateway)];
+
+  async function fetchWithGatewayFallback(tokenId) {
+    for (const gw of gateways) {
+      const url = `${gw}/ipfs/${cid}/${tokenId}`;
+      try {
+        const data = await fetchWithRetry(url, { timeout, retries });
+        return { ...data, token_id: tokenId };
+      } catch (err) {
+        if (gw === gateways[gateways.length - 1]) {
+          errors.push({ id: tokenId, error: err.message });
+          return null;
+        }
+      }
+    }
+    return null;
+  }
 
   for (let i = 0; i < count; i += batchSize) {
     const batch = [];
     for (let j = i; j < Math.min(i + batchSize, count); j++) {
-      const url = `${gateway}/ipfs/${cid}/${j}`;
-      batch.push(
-        fetchJSON(url)
-          .then(data => ({ ...data, token_id: j }))
-          .catch(err => { errors.push({ id: j, error: err.message }); return null; })
-      );
+      batch.push(fetchWithGatewayFallback(j));
     }
     const results = await Promise.all(batch);
     items.push(...results.filter(Boolean));
@@ -235,5 +275,7 @@ module.exports = {
   calculateTraitCounts,
   loadFromIPFS,
   loadFromURL,
-  fetchJSON
+  fetchJSON,
+  fetchWithRetry,
+  FALLBACK_GATEWAYS
 };
